@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cat Gallery</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #ff4d4d, #ff8c42, #ffd166, #8dd3c7, #6c8cff, #8b5cf6, #ff4fa3, #ff6b6b, #1dd1a1, #30cfd0);
+      font-family: Arial, sans-serif;
+      gap: 20px;
+    }
+
+    .page {
+      width: min(100%, 960px);
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .header {
+      width: 100%;
+      padding: 24px 28px;
+      text-align: center;
+      background: linear-gradient(135deg, #ff6b6b 0%, #ff8c42 20%, #ffd166 40%, #8dd3c7 60%, #6c8cff 80%, #8b5cf6 100%);
+      border-radius: 0;
+      position: relative;
+      box-shadow:
+        0 0 0 2px #ff4d4d,
+        0 0 0 4px #ff8c42,
+        0 0 0 6px #ffd166,
+        0 0 0 8px #8dd3c7,
+        0 0 0 10px #6c8cff,
+        0 0 0 12px #8b5cf6,
+        0 0 0 14px #ff4fa3,
+        0 0 0 16px #ff6b6b,
+        0 0 0 18px #1dd1a1,
+        0 0 0 20px #30cfd0;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #222;
+      text-shadow:
+        1px 1px 0 #ff4d4d,
+        2px 2px 0 #ff8c42,
+        3px 3px 0 #ffd166,
+        4px 4px 0 #8dd3c7,
+        5px 5px 0 #6c8cff;
+    }
+
+    .menu-box {
+      width: min(100%, 320px);
+      min-height: 220px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff4d4d 0%, #ff8c42 7%, #ffd166 14%, #7ed957 21%, #2ec4b6 28%, #3ec5ff 35%, #5a7dff 42%, #7c4dff 49%, #c77dff 56%, #ff6b9a 63%, #ff6b6b 70%, #ffb347 77%, #8dd3c7 84%, #6c8cff 91%, #ff4fa3 100%);
+      box-shadow:
+        0 0 0 2px #ff4d4d,
+        0 0 0 4px #ff8c42,
+        0 0 0 6px #ffd166,
+        0 0 0 8px #8dd3c7,
+        0 0 0 10px #6c8cff,
+        0 0 0 12px #8b5cf6,
+        0 0 0 14px #ff4fa3,
+        0 0 0 16px #ff6b6b,
+        0 0 0 18px #1dd1a1,
+        0 0 0 20px #30cfd0;
+    }
+
+    .menu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .menu-list li {
+      position: relative;
+      padding-left: 24px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #222;
+      text-shadow:
+        1px 1px 0 #ff4d4d,
+        2px 2px 0 #ff8c42,
+        3px 3px 0 #ffd166;
+    }
+
+    .menu-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: white;
+      text-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .gallery-item {
+      flex: 0 0 calc(33.333% - 10px);
+      max-width: 280px;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .gallery-item img {
+      display: block;
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .gallery-item p {
+      margin: 0;
+      padding: 10px;
+      text-align: center;
+      font-weight: bold;
+      color: #fff;
+      background: radial-gradient(circle at center, #4fc3f7 0%, #26a69a 45%, #1e88e5 100%);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+
+    .more-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff6b6b, #ff8c42, #ffd166, #4ecdc4, #45b7d1, #7c4dff);
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .more-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>GALERIA KOTIKIV</h1>
+    </header>
+
+    <div class="menu-box">
+      <ul class="menu-list">
+        <li>HOME</li>
+        <li>ABOUT</li>
+        <li>GALLERY</li>
+        <li>CONTACT</li>
+      </ul>
+    </div>
+
+    <div class="gallery">
+      <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 1" /><p>Cat 1</p></div>
+    <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 2" /><p>Cat 2</p></div>
+    <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 3" /><p>Cat 3</p></div>
+    <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 4" /><p>Cat 4</p></div>
+    <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 5" /><p>Cat 5</p></div>
+    <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 6" /><p>Cat 6</p></div>
+    <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 7" /><p>Cat 7</p></div>
+    <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 8" /><p>Cat 8</p></div>
+    <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 9" /><p>Cat 9</p></div>
+    <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 10" /><p>Cat 10</p></div>
+    <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 11" /><p>Cat 11</p></div>
+    <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 12" /><p>Cat 12</p></div>
+    <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 13" /><p>Cat 13</p></div>
+    <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 14" /><p>Cat 14</p></div>
+    <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 15" /><p>Cat 15</p></div>
+    <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 16" /><p>Cat 16</p></div>
+    <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 17" /><p>Cat 17</p></div>
+    <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 18" /><p>Cat 18</p></div>
+    <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 19" /><p>Cat 19</p></div>
+    <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 20" /><p>Cat 20</p></div>
+    <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 21" /><p>Cat 21</p></div>
+    <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 22" /><p>Cat 22</p></div>
+    <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 23" /><p>Cat 23</p></div>
+    <div class="gallery-item"><img src="https://i.pinimg.com/webp/736x/80/53/8c/80538c8134887a6b2ec467f123f139d6.webp" alt="Cat 24" /><p>Cat 24</p></div>
+  </div>
+
+  <button class="more-btn">MORE PRINGLES CATS</button>
+</body>
+</html>
